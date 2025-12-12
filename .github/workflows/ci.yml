@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          cd blackbird
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Smoke: print CLI help
+        run: |
+          cd blackbird
+          python blackbird.py --help
+
+      - name: Lint (optional)
+        run: |
+          cd blackbird
+          python -m pip install flake8
+          flake8 --max-line-length=120 || true

@@ -1,0 +1,3 @@
+blackbird/.venv/
+blackbird/data/*.json
+blackbird/data/*.db
